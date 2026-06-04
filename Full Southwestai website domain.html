@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Westcountry AI — AI Help for Devon Small Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --ink: #1D3528;             /* deep forest green */
+    --soil: #C4501A;
+    --soil-deep: #9E3D10;
+    --soil-light: #E8724A;
+    --soil-pale: #FAE8DF;
+    --moss: #3A6642;
+    --moss-light: #5A8C68;
+    --moss-pale: #E4EEE6;
+    --warm-white: #FFFBF7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,246,240,0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(196,80,26,0.12);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none; color: var(--ink);
+  }
+  .logo-icon { width: 46px; height: 46px; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo-text span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1.15rem;
+    color: var(--soil); letter-spacing: -0.01em;
+  }
+  .logo-text span:last-child {
+    font-size: 0.62rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--moss); font-weight: 500;
+  }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    text-decoration: none; color: var(--ink);
+    font-size: 0.88rem; font-weight: 400;
+    opacity: 0.65; transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--soil) !important; color: white !important;
+    opacity: 1 !important; padding: 10px 22px; border-radius: 5px;
+    font-weight: 500 !important; transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--soil-deep) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 0 5vw;
+    gap: 4rem; padding-top: 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50vw; height: 100%;
+    background: linear-gradient(135deg, rgba(196,80,26,0.06) 0%, rgba(232,114,74,0.04) 50%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--soil) 0%, var(--soil-light) 50%, var(--moss) 100%);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.025;
+    background-image: repeating-linear-gradient(60deg, var(--soil) 0px, var(--soil) 1px, transparent 1px, transparent 44px);
+  }
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--soil-pale); border: 1px solid rgba(196,80,26,0.25);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--soil); font-weight: 600; margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--soil-light); border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 900; line-height: 1.1; color: var(--ink);
+    margin-bottom: 1.5rem; animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 em { font-style: italic; color: var(--soil); display: block; }
+
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75;
+    color: rgba(29,53,40,0.65); max-width: 480px;
+    margin-bottom: 2.5rem; animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--soil); color: white;
+    padding: 14px 28px; border-radius: 5px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--soil-deep); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1.5px solid rgba(196,80,26,0.35); color: var(--soil);
+    padding: 14px 28px; border-radius: 5px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: border-color 0.2s, background 0.2s; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--soil-pale); border-color: var(--soil); }
+
+  /* Hero cards */
+  .hero-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+  .hero-card-stack { position: relative; width: 360px; height: 380px; }
+  .hero-card {
+    position: absolute; background: white; border-radius: 16px;
+    padding: 28px; box-shadow: 0 8px 40px rgba(29,53,40,0.1);
+    border: 1px solid rgba(196,80,26,0.1);
+  }
+  .hc1 { width: 300px; top: 20px; left: 10px; transform: rotate(-3deg); }
+  .hc2 { width: 310px; top: 60px; left: 40px; background: var(--soil-pale); }
+  .hc3 { width: 280px; top: 110px; left: 60px; transform: rotate(1.5deg); z-index: 3; }
+
+  .card-tag {
+    display: inline-block; background: var(--soil-pale);
+    border: 1px solid rgba(196,80,26,0.2); color: var(--soil);
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; font-weight: 600;
+  }
+  .card-text { font-family: 'Playfair Display', serif; font-size: 0.98rem; line-height: 1.45; color: var(--ink); }
+  .card-sub { font-size: 0.78rem; color: rgba(29,53,40,0.45); margin-top: 8px; }
+  .tick-list { list-style: none; margin-top: 10px; }
+  .tick-list li {
+    font-size: 0.82rem; color: rgba(29,53,40,0.7);
+    padding: 4px 0; display: flex; align-items: center; gap: 8px;
+  }
+  .tick-list li::before { content: '✓'; color: var(--soil); font-weight: 700; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--soil); color: white;
+    padding: 18px 5vw; display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap; font-size: 0.84rem; letter-spacing: 0.03em;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; opacity: 0.92; }
+  .trust-item svg { opacity: 0.75; flex-shrink: 0; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    display: inline-block; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--soil); font-weight: 700; margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900; line-height: 1.2; color: var(--ink);
+    max-width: 560px; margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--soil); font-style: italic; }
+  .section-desc {
+    font-size: 1rem; line-height: 1.75;
+    color: rgba(29,53,40,0.6); max-width: 560px; margin-bottom: 3.5rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm-white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+  }
+  .service-card {
+    border: 1.5px solid rgba(196,80,26,0.12); border-radius: 12px;
+    padding: 32px 28px; position: relative; overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s; background: white;
+  }
+  .service-card:hover {
+    border-color: var(--soil); transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(196,80,26,0.1);
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--soil), var(--soil-light));
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px; background: var(--soil-pale); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.4rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--ink);
+  }
+  .service-card p { font-size: 0.87rem; line-height: 1.65; color: rgba(29,53,40,0.58); }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--cream); }
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; counter-reset: steps;
+  }
+  .step {
+    counter-increment: steps; padding: 30px; background: white;
+    border-radius: 12px; border: 1px solid rgba(196,80,26,0.1);
+  }
+  .step::before {
+    content: counter(steps, decimal-leading-zero);
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: rgba(196,80,26,0.09); line-height: 1; display: block; margin-bottom: 0.8rem;
+  }
+  .step h3 { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.5rem; color: var(--ink); }
+  .step p { font-size: 0.85rem; color: rgba(29,53,40,0.58); line-height: 1.65; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--ink); }
+  #testimonials .section-title { color: var(--cream); }
+  #testimonials .section-label { color: var(--soil-light); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;
+  }
+  .testimonial {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 32px; transition: background 0.2s, border-color 0.2s;
+  }
+  .testimonial:hover {
+    background: rgba(196,80,26,0.1); border-color: rgba(196,80,26,0.3);
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--soil-light);
+    line-height: 1; margin-bottom: 1rem; opacity: 0.6;
+  }
+  .stars { color: var(--soil-light); font-size: 0.88rem; margin-bottom: 0.6rem; }
+  .testimonial blockquote {
+    font-size: 0.94rem; line-height: 1.72;
+    color: rgba(250,246,240,0.82); margin-bottom: 1.5rem; font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--soil);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; color: white; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .author-info strong { display: block; font-size: 0.86rem; color: var(--cream); font-weight: 500; }
+  .author-info span { font-size: 0.76rem; color: rgba(250,246,240,0.4); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--soil-pale); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-visual { position: relative; }
+  .about-portrait {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--soil) 0%, var(--soil-light) 60%, #E89060 100%);
+    border-radius: 16px; position: relative; overflow: hidden;
+  }
+  .about-portrait::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%;
+    background: linear-gradient(0deg, rgba(29,53,40,0.45) 0%, transparent 100%);
+  }
+  .about-portrait::after {
+    content: 'L'; font-family: 'Playfair Display', serif;
+    font-size: 10rem; font-weight: 900; color: rgba(255,255,255,0.18);
+    position: absolute; bottom: -30px; right: 10px; line-height: 1;
+  }
+  .about-badge {
+    position: absolute; bottom: -20px; left: -20px;
+    background: white; border-radius: 12px; padding: 16px 20px;
+    box-shadow: 0 8px 30px rgba(29,53,40,0.12); border: 1px solid rgba(196,80,26,0.15);
+  }
+  .about-badge .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--soil); line-height: 1;
+  }
+  .about-badge small {
+    display: block; font-size: 0.7rem; color: rgba(29,53,40,0.45);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px;
+  }
+  .about-content .section-title { max-width: 100%; }
+  .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .value-item {
+    padding: 16px; background: white; border-radius: 8px; border-left: 3px solid var(--soil);
+  }
+  .value-item h4 { font-size: 0.87rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--ink); }
+  .value-item p { font-size: 0.78rem; color: rgba(29,53,40,0.52); line-height: 1.5; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--warm-white); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 900px;
+  }
+  .pricing-card {
+    border: 1.5px solid rgba(196,80,26,0.15); border-radius: 12px;
+    padding: 36px 28px; position: relative;
+    transition: transform 0.2s, box-shadow 0.2s; background: white;
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(196,80,26,0.1); }
+  .pricing-card.featured { border-color: var(--soil); background: var(--ink); color: var(--cream); }
+  .featured-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--soil); color: white;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 100px; font-weight: 700;
+  }
+  .price-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--soil); line-height: 1; margin-bottom: 0.3rem;
+  }
+  .pricing-card.featured .price-amount { color: var(--soil-light); }
+  .price-period { font-size: 0.78rem; color: rgba(29,53,40,0.4); margin-bottom: 1.5rem; }
+  .pricing-card.featured .price-period { color: rgba(250,246,240,0.4); }
+  .price-features { list-style: none; margin-bottom: 2rem; }
+  .price-features li {
+    font-size: 0.85rem; padding: 6px 0;
+    display: flex; align-items: start; gap: 10px; line-height: 1.4;
+    border-bottom: 1px solid rgba(196,80,26,0.08); color: rgba(29,53,40,0.65);
+  }
+  .pricing-card.featured .price-features li {
+    color: rgba(250,246,240,0.68); border-color: rgba(250,246,240,0.07);
+  }
+  .price-features li::before { content: '✓'; color: var(--soil); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .pricing-card.featured .price-features li::before { color: var(--soil-light); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.78rem; font-weight: 600; color: rgba(29,53,40,0.55);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    padding: 12px 16px; border: 1.5px solid rgba(196,80,26,0.2);
+    border-radius: 6px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--ink); background: white;
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--soil); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .contact-info { padding-top: 1rem; }
+  .contact-info p { font-size: 0.9rem; line-height: 1.75; color: rgba(29,53,40,0.62); margin-bottom: 2rem; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1rem; font-size: 0.88rem; color: rgba(29,53,40,0.7);
+  }
+  .contact-detail a { color: var(--soil); text-decoration: none; font-weight: 500; }
+  .contact-detail a:hover { text-decoration: underline; }
+  .contact-icon {
+    width: 36px; height: 36px; background: var(--soil-pale); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; color: var(--soil); flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(250,246,240,0.45);
+    padding: 40px 5vw 28px; display: flex;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .footer-logo span { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream); font-weight: 700; }
+  footer p { font-size: 0.78rem; }
+  footer a { color: rgba(250,246,240,0.5); text-decoration: none; }
+  footer a:hover { color: var(--soil-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-visual { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    nav { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 5vw; }
+    .about-values { grid-template-columns: 1fr; }
+    .trust-bar { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <!-- HILLS + COMPASS ROSE LOGO ICON -->
+    <svg class="logo-icon" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background circle -->
+      <circle cx="23" cy="23" r="21.5" fill="#FAE8DF" stroke="#C4501A" stroke-width="1.2"/>
+      <!-- Soil base -->
+      <path d="M4 36 Q10 31 16 33 Q22 35 23 32 Q24 29 30 31 Q36 33 42 30 L42 40 Q23 44 4 40Z" fill="#C4501A" opacity="0.13"/>
+      <!-- Soil line -->
+      <path d="M4 35 Q11 30 17 33 Q22 35 23 32 Q24 29 30 31 Q36 33 42 29" stroke="#C4501A" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <!-- Hill back (faint) -->
+      <path d="M4 30 Q10 23 15 25 Q20 27 23 22 Q26 17 31 19 Q36 21 42 17" stroke="#5A8C68" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.3"/>
+      <!-- Hill main -->
+      <path d="M4 32 Q10 25 16 28 Q21 30 23 25 Q25 20 31 22 Q37 24 42 20" stroke="#3A6642" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Circuit nodes -->
+      <circle cx="16" cy="28" r="2.2" fill="#3A6642"/>
+      <circle cx="23" cy="25" r="2.2" fill="#3A6642"/>
+      <circle cx="31" cy="22" r="2.2" fill="#3A6642"/>
+      <!-- Node rings -->
+      <circle cx="16" cy="28" r="4" fill="none" stroke="#3A6642" stroke-width="0.7" opacity="0.28"/>
+      <circle cx="31" cy="22" r="4" fill="none" stroke="#3A6642" stroke-width="0.7" opacity="0.28"/>
+      <!-- Connectors -->
+      <line x1="18.2" y1="27.2" x2="20.8" y2="25.8" stroke="#3A6642" stroke-width="1" opacity="0.38"/>
+      <line x1="25.2" y1="24.5" x2="28.8" y2="22.8" stroke="#3A6642" stroke-width="1" opacity="0.38"/>
+      <!-- Compass rose above hills -->
+      <!-- Outer ring -->
+      <circle cx="23" cy="11" r="7" fill="none" stroke="#C4501A" stroke-width="0.6" opacity="0.25"/>
+      <!-- Inner fill -->
+      <circle cx="23" cy="11" r="2.2" fill="white" stroke="#C4501A" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="23" cy="11" r="1" fill="#C4501A"/>
+      <!-- N point (tall, orange) -->
+      <path d="M23 11 L21.8 7.5 L23 4 L24.2 7.5 Z" fill="#C4501A"/>
+      <!-- S point -->
+      <path d="M23 11 L24.2 14.5 L23 18 L21.8 14.5 Z" fill="#C4501A" opacity="0.4"/>
+      <!-- E point -->
+      <path d="M23 11 L26.5 9.8 L30 11 L26.5 12.2 Z" fill="#C4501A" opacity="0.5"/>
+      <!-- W point -->
+      <path d="M23 11 L19.5 9.8 L16 11 L19.5 12.2 Z" fill="#C4501A" opacity="0.5"/>
+      <!-- Diagonal points (smaller) -->
+      <path d="M23 11 L25.4 8.6 L27.2 6.8 L25 9.4 Z" fill="#C4501A" opacity="0.25"/>
+      <path d="M23 11 L20.6 8.6 L18.8 6.8 L21 9.4 Z" fill="#C4501A" opacity="0.25"/>
+      <path d="M23 11 L25.4 13.4 L27.2 15.2 L25 12.6 Z" fill="#C4501A" opacity="0.18"/>
+      <path d="M23 11 L20.6 13.4 L18.8 15.2 L21 12.6 Z" fill="#C4501A" opacity="0.18"/>
+      <!-- N label -->
+      <text x="23" y="3.5" font-family="Georgia,serif" font-size="2.8" font-weight="700" fill="#C4501A" text-anchor="middle" opacity="0.8">N</text>
+    </svg>
+    <div class="logo-text">
+      <span>Westcountry AI</span>
+      <span>Devon's AI Partner</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Based in Devon · Serving the Westcountry</div>
+    <h1>AI that works for <em>your business,</em> not against you.</h1>
+    <p class="hero-desc">Practical, jargon-free AI help for Devon's small businesses. Whether you run a farm shop, holiday let, trade business, or local café — I'll show you how AI can save time and grow your income.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a free chat</a>
+      <a href="#services" class="btn-secondary">See how I help →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="hero-card hc1">
+        <div class="card-tag">Time saved this week</div>
+        <div class="card-text">Holiday let enquiries — handled automatically</div>
+        <div class="card-sub">Saved ~6 hours of back-and-forth</div>
+      </div>
+      <div class="hero-card hc2">
+        <div class="card-tag">Before &amp; After AI</div>
+        <ul class="tick-list">
+          <li>Automated booking follow-ups</li>
+          <li>Social posts written in seconds</li>
+          <li>Customer FAQ bot live on site</li>
+          <li>Monthly reports on autopilot</li>
+        </ul>
+      </div>
+      <div class="hero-card hc3">
+        <div class="card-tag">✓ Just sorted for a farm shop</div>
+        <div class="card-text">"I didn't realise AI could do all this — it's like having an extra member of staff."</div>
+        <div class="card-sub">— Sarah, North Devon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    No jargon, ever
+  </div>
+  <div class="trust-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Results in your first session
+  </div>
+  <div class="trust-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Local, personal service
+  </div>
+  <div class="trust-item">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    Free initial consultation
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I do</div>
+  <h2 class="section-title">Practical AI help for <em>real businesses</em></h2>
+  <p class="section-desc">I work directly with business owners across Devon and Somerset to find the AI tools that actually make a difference — and make sure you know how to use them.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>AI Chatbots &amp; Customer Service</h3>
+      <p>Set up a smart assistant on your website that answers common questions, takes bookings and qualifies leads — even while you sleep.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h3>Content &amp; Social Media</h3>
+      <p>Get weeks of social posts, email newsletters and website copy created in an afternoon, all in your voice and ready to publish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <h3>Workflow Automation</h3>
+      <p>Automate the repetitive admin that eats your day — invoices, follow-up emails, booking confirmations, stock alerts and more.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Data &amp; Reporting</h3>
+      <p>Turn your spreadsheets and sales data into clear, automated reports so you always know what's working — without spending hours on it.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>Staff Training &amp; Workshops</h3>
+      <p>Half-day and full-day workshops for you and your team. Learn the tools that matter most for your type of business, hands-on.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <h3>AI Strategy Session</h3>
+      <p>Not sure where to start? A focused 90-minute session to map out exactly where AI can save you the most time and money.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">The process</div>
+  <h2 class="section-title">Simple from <em>day one</em></h2>
+  <p class="section-desc">You don't need to be technical. I handle the setup and show you exactly what to do — at a pace that works for you.</p>
+  <div class="steps">
+    <div class="step">
+      <h3>Free discovery call</h3>
+      <p>We have a relaxed 30-minute chat about your business, your biggest time drains, and what you'd love to automate or improve.</p>
+    </div>
+    <div class="step">
+      <h3>Tailored action plan</h3>
+      <p>I put together a clear, prioritised plan showing you exactly which AI tools will have the biggest impact for your situation.</p>
+    </div>
+    <div class="step">
+      <h3>Hands-on setup</h3>
+      <p>We work through it together — I build it, configure it, and test it with you so you're completely comfortable before I hand it over.</p>
+    </div>
+    <div class="step">
+      <h3>Ongoing support</h3>
+      <p>Questions after? I'm here. Monthly check-ins, email support, and help as your business grows and your AI needs evolve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Customer reviews</div>
+  <h2 class="section-title">What <em style="color:var(--soil-light)">Devon businesses</em> are saying</h2>
+  <div class="testimonials-grid" style="margin-top:3rem">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <blockquote>Louis completely transformed how I handle holiday let enquiries. I used to spend two hours every morning replying to the same questions. Now it's all automated and my response time went from hours to minutes. Absolutely worth every penny.</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div class="author-info">
+          <strong>Sarah</strong>
+          <span>Holiday Let Owner, North Devon</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <blockquote>I was really sceptical about AI — thought it was just for big companies. Louis showed me how to use it for my farm shop's social media and emails. It's saved me about a day a week and the content is better than what I was writing myself!</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">T</div>
+        <div class="author-info">
+          <strong>Tom</strong>
+          <span>Farm Shop Owner, Dartmoor</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <blockquote>The workshop Louis ran for my team was brilliant. Practical, no jargon, and by the end of the day we had real tools set up and running. I'd highly recommend him to any local business owner who wants to get ahead without the tech headache.</blockquote>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div class="author-info">
+          <strong>Jenny</strong>
+          <span>Café Owner, Exeter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-portrait"></div>
+      <div class="about-badge">
+        <div class="num">Devon</div>
+        <small>born &amp; based</small>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Hi, I'm Louis — your local <em>AI guide</em></h2>
+      <p class="section-desc">I live in Devon and I care deeply about the businesses that make this part of the world so special. I've seen first-hand how much time small business owners waste on tasks that AI can now handle — and I want to change that.</p>
+      <p style="font-size:0.9rem;line-height:1.75;color:rgba(29,53,40,0.62)">I'm not here to sell you complicated software or a subscription you'll never use. My job is to find the simplest, most effective AI solution for your situation — and to make sure you actually feel confident using it.</p>
+      <div class="about-values">
+        <div class="value-item"><h4>Honest advice</h4><p>I'll only recommend tools that genuinely suit your business.</p></div>
+        <div class="value-item"><h4>Plain English</h4><p>No acronyms, no jargon — just clear, practical guidance.</p></div>
+        <div class="value-item"><h4>Local knowledge</h4><p>I understand the challenges Devon businesses face.</p></div>
+        <div class="value-item"><h4>Real results</h4><p>Measurable time and money savings from day one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Investment</div>
+  <h2 class="section-title">Straightforward <em>pricing</em></h2>
+  <p class="section-desc">No hidden costs, no lock-in contracts. Pay for what you need.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="price-name">Discovery Session</div>
+      <div class="price-amount">Free</div>
+      <div class="price-period">30 minutes, no obligation</div>
+      <ul class="price-features">
+        <li>Understand your business needs</li>
+        <li>Identify quick AI wins</li>
+        <li>Honest assessment of what's possible</li>
+        <li>Outline of next steps</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="width:100%;text-align:center;display:block">Book now →</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most popular</div>
+      <div class="price-name">AI Starter Package</div>
+      <div class="price-amount">£497</div>
+      <div class="price-period">one-off · includes follow-up support</div>
+      <ul class="price-features">
+        <li>Full AI audit of your business</li>
+        <li>2 tools set up &amp; configured</li>
+        <li>Hands-on training session</li>
+        <li>30 days email support</li>
+        <li>Personalised action plan</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%;text-align:center;display:block">Get started →</a>
+    </div>
+    <div class="pricing-card">
+      <div class="price-name">Monthly Retainer</div>
+      <div class="price-amount">£297</div>
+      <div class="price-period">per month · cancel anytime</div>
+      <ul class="price-features">
+        <li>Ongoing strategy &amp; support</li>
+        <li>New tools as they emerge</li>
+        <li>Monthly check-in call</li>
+        <li>Priority response</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="width:100%;text-align:center;display:block">Enquire →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Let's talk about <em>your business</em></h2>
+      <p class="section-desc">Book a free, no-pressure chat. I'll ask about your business and tell you honestly whether AI can help — and how.</p>
+      <div class="contact-info">
+        <div class="contact-detail">
+          <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <span>Email: <a href="mailto:louis@westcountryai.com">louis@westcountryai.com</a></span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <span>Based in Devon, serving the South West</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <span>Typically replies within a few hours</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group"><label>Your name</label><input type="text" placeholder="e.g. Jane Smith" required></div>
+        <div class="form-group"><label>Business name</label><input type="text" placeholder="e.g. The Old Mill Farm Shop"></div>
+        <div class="form-group"><label>Email address</label><input type="email" placeholder="jane@yourbusiness.co.uk" required></div>
+        <div class="form-group">
+          <label>What type of business?</label>
+          <select>
+            <option value="">Please select…</option>
+            <option>Holiday accommodation / B&amp;B</option>
+            <option>Farm shop / food producer</option>
+            <option>Café / restaurant</option>
+            <option>Trade / contractor</option>
+            <option>Retail shop</option>
+            <option>Professional services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>What's your biggest time drain right now?</label><textarea placeholder="e.g. replying to the same customer questions, writing social posts…"></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.95rem">Send message →</button>
+        <p id="form-success" style="display:none;color:var(--moss);font-size:0.85rem;text-align:center;margin-top:0.5rem">✓ Message sent! Louis will be in touch within a few hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">
+    <svg width="30" height="30" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="23" cy="23" r="21.5" fill="rgba(196,80,26,0.15)" stroke="#C4501A" stroke-width="1.2"/>
+      <path d="M4 32 Q10 25 16 28 Q21 30 23 25 Q25 20 31 22 Q37 24 42 20" stroke="#5A8C68" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="16" cy="28" r="2" fill="#5A8C68"/>
+      <circle cx="23" cy="25" r="2" fill="#5A8C68"/>
+      <circle cx="31" cy="22" r="2" fill="#5A8C68"/>
+      <path d="M4 35 Q11 30 17 33 Q22 35 23 32 Q24 29 30 31 Q36 33 42 29" stroke="#C4501A" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7"/>
+      <!-- Compass rose (footer, small) -->
+      <circle cx="23" cy="11" r="2" fill="white" stroke="#C4501A" stroke-width="0.5" opacity="0.5"/>
+      <circle cx="23" cy="11" r="0.9" fill="#C4501A"/>
+      <path d="M23 11 L21.9 7.8 L23 5 L24.1 7.8 Z" fill="#C4501A"/>
+      <path d="M23 11 L24.1 14.2 L23 17 L21.9 14.2 Z" fill="#C4501A" opacity="0.38"/>
+      <path d="M23 11 L26.2 9.9 L29 11 L26.2 12.1 Z" fill="#C4501A" opacity="0.48"/>
+      <path d="M23 11 L19.8 9.9 L17 11 L19.8 12.1 Z" fill="#C4501A" opacity="0.48"/>
+    </svg>
+    <span>Westcountry AI</span>
+  </a>
+  <p>© 2025 Westcountry AI. Devon's AI partner for small businesses.</p>
+  <a href="mailto:louis@westcountryai.com">louis@westcountryai.com</a>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('form-success').style.display = 'block';
+  e.target.reset();
+}
+</script>
+</body>
+</html>
